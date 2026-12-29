@@ -1,10 +1,14 @@
 [project]
-name = "zzzod-plugin-template"
-version = "0.1.0"
-description = "Template for ZenlessZoneZero-OneDragon third-party plugins"
+name = "zzz-rhythm-34"
+version = "1.0.0"
+description = "绝区零一条龙第三方插件「满格音浪大作战（3.4）」"
+authors = [{name = "yakushi918"}]
 requires-python = ">=3.11"
 readme = "README.md"
 license = { text = "MIT" }
+
+[project.urls]
+Homepage = "https://github.com/yakushi918/zzz-rhythm-34"
 
 [tool.ruff]
 line-length = 88

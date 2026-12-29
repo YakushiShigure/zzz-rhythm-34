@@ -1,70 +1,39 @@
-# ZZZOD 插件模板仓
+# 满格音浪大作战（3.4）
 
-ZZZOD 第三方插件模板。用本模板创建仓库、写代码、推送 tag，GitHub Actions 会自动校验并发布 `<id>.zip`，之后到插件市场提交即可上架。本文讲从建仓到上架的流程。
+**v1.0.0** · [yakushi918](https://github.com/yakushi918) · [版本下载](https://github.com/yakushi918/zzz-rhythm-34/releases)
 
-- 在线插件市场：<https://zzz-plugin-data.onedragon-anyone.top/>
-- 数据仓：<https://github.com/OneDragon-Anyone/plugin-data>（插件提交）
+适用于《绝区零》一条龙的第三方活动插件。支持五首曲目的简单和困难两种难度，共十关。从活动选曲页启动，插件根据游戏画面选曲、切换难度并完成点按和长按。
 
-如果你只是想查包结构、字段与代码规范，请看 [CONTRIBUTING.md](CONTRIBUTING.md)。
+## 下载和安装
 
-## 目录结构
+1. 在本仓库的 **Releases** 中打开所需版本。展开 **Assets**，下载 **`rhythm_34.zip`**。请通过版本标签区分不同版本。
+2. 在一条龙打开「插件 → 插件管理 → 导入 ZIP」，直接选择下载的压缩包。
+3. 核对插件 ID `rhythm_34` 和版本，点击「确认导入」。升级时选择「覆盖安装」。
+4. 在「应用运行」中找到「满格音浪大作战（3.4）」，点右侧齿轮选择模式。
 
-```text
-your-repo/
-├── README.md                  # 必需，展示在插件市场详情页
-├── CONTRIBUTING.md            # 插件开发规范
-├── LICENSE                    # 必需
-├── .github/workflows/
-│   ├── release.yml            # 推送 v* tag 时发布（只调用官方可复用工作流）
-│   └── validate.yml           # 推送和 PR 时校验
-└── sample_plugin/             # 插件包，目录名 = 插件 ID，会被整体打进 zip
-    ├── plugin.json            # 上架必需：网页展示用的元数据，不参与运行时身份
-    ├── __init__.py            # 必需：插件包按 Python 包加载
-    ├── const.py               # 运行时身份：APP_ID 等，手写
-    ├── factory.py
-    ├── app.py
-    └── ...
-```
+GitHub 自动生成的 `Source code (zip)` 和 `Source code (tar.gz)` 供查看源码。安装时请选上面指定的 ZIP 附件。
 
-## 第一次使用
+## 使用
 
-1. 点 GitHub 上的 **Use this template**（推荐）或 Fork 本仓库。
-2. **启用 Actions**：Fork 出来的仓库默认禁用工作流。进入仓库 `Actions` 页，点 *I understand my workflows, go ahead and enable them*。
-3. **允许 Actions 写 Release**：`Settings → Actions → General → Workflow permissions` 选 *Read and write permissions*。
-4. **推荐开启不可变 Release**：`Settings → General → Releases` 勾选 *Enable release immutability*。开启后已发布的版本无法被替换，插件市场会显示"不可变"标记。
-5. 改名：把 `sample_plugin` 换成你的插件 ID，清单见 [改名清单](CONTRIBUTING.md#改名清单)。
-6. 编辑 `<id>/const.py` 和 `<id>/plugin.json`，用 [本地命令](CONTRIBUTING.md#本地命令) 里的校验脚本跑一遍。
-7. 提交并推送，等 `Validate Plugin` 通过。
+游戏中使用键鼠操作，演奏键为空格。请先进入活动选曲页，保持游戏在前台并关闭遮挡界面的弹窗。建议使用 16∶9 画面，推荐 1920 × 1080。选中一条龙应用后点击「开始」，或使用自己设置的开始快捷键。
 
-## 发布版本
+| 模式 | 适用情况 | 结束条件 |
+| --- | --- | --- |
+| A · 扫描模式（默认） | 扫描未获得 S+ 的关卡，新曲解锁后加入扫描 | 确认十项均为 S+ 后停止 |
+| B · 选择模式 | 点选一首曲目及难度，已有 S+ 也可重玩 | 演奏一局，返回选曲页后停止 |
 
-1. 修改 `plugin.json` 的 `version`，并把 `versionCode` 加 1。
-2. 提交。
-3. 打 tag 并推送：
+B 模式会保存上次选择。若启动时目标仍有灰锁，应用提示原因并停止，解锁后重新启动即可。运行中可用一条龙的停止按钮或停止快捷键中止。
 
-```shell
-git tag v0.2.0
-git push origin v0.2.0
-```
+## 版本说明
 
-`Release Plugin` 工作流会：校验仓库 → 确认 tag 等于 `v<version>` → 打包 `<id>.zip` → 再次校验 zip → 创建 GitHub Release 并上传 zip。
+- **1.0.0** 更新作者信息、仓库地址和安装说明，演奏逻辑沿用 0.15.1。
+- **0.15.1** 调整第五首《Triple Threat》困难模式的点按复核，处理前盘间隔过短、后盘同时亮起等情况。其他九关、长按和提前量保持不变。此项调整已通过离线测试，实际游戏表现待进一步验证。
+- **0.15.0** 增加 A/B 模式、指定关卡导航、灰锁提示和单局自动停止。
 
-- `version` 含 `-`（如 `0.2.0-beta.1`）时自动标记为 **pre-release**，插件市场作为 beta 版本展示。
-- 发完 tag 去 Releases 页确认版本不是 Draft、附件里有 `<id>.zip`。草稿 Release 不会被收录，也不会报错，容易以为已经发出去了。
-- 不要手动往 Release 上传或替换 zip。已收录版本的 sha256 一旦记录就不会再变，替换附件会被收录流程标记 `asset_changed`，并沿用首次记录的哈希。
-- 同一个 `versionCode` 不能重复发布；改坏了就发一个更大的 `versionCode`。
+## 使用前须知
 
-工作流的版本跟随见 [工作流版本](CONTRIBUTING.md#工作流版本)。
+- 插件依赖一条龙的截图、键鼠及本地文字识别功能，需在兼容的一条龙环境中运行。插件声明的 Python 版本要求为 3.11 及以上。
+- 自动操作可能涉及游戏账号风险。请先了解相关规则，自行决定是否使用。不同设备、帧率和界面变化可能影响识别，无法保证每局零失误或 S+。
+- 反馈问题时请提供插件版本、曲目、难度、模式和结算结果。分享日志或截图前，请遮盖账号、UID、个人目录等信息。
 
-## 提交到插件市场
-
-插件市场详情页展示你插件仓库的 `README.md`。提交前把它换成插件介绍，模板里的建仓说明是给作者看的，对使用者没有用。
-
-1. 确认已有至少一个带 `<id>.zip` 附件的 Release。
-2. 打开插件市场的 [提交插件页](https://zzz-plugin-data.onedragon-anyone.top/submission/) ，粘贴仓库地址点 **预检**，确认插件信息和 Release 附件无误，勾完三项确认后点 **创建收录申请**。
-3. 页面会打开一个预填好的 `[submission]` Issue，点 GitHub 的 *Submit new issue*。
-4. 机器人自动校验并开 PR，维护者审核合并后上架。进度都在 Issue 里回复。
-
-提交者必须是自己插件仓库的 admin。之后每次发新 Release，插件市场会在下一次定时构建时自动同步，不需要再次提交；想立刻刷新，在收录 Issue 下回复 `/sync`。
-
-校验没过时，机器人会在 Issue 里写明原因，改完在仍开着的收录 Issue 下回复 `/recheck` 重新校验。发版后市场里一直没出现，去数据仓 Actions 的 **Build Market** 看最近一次运行的 Summary，那里逐条列出每个插件的结果和未收录原因。
+启动后，画面失焦或持续无法识别时会停止操作。插件不会领取奖励，也不会退出游戏。
