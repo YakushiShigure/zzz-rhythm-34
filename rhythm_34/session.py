@@ -182,7 +182,7 @@ class Session:
                         self.change("return",now,3.2)
                         return Action("back","从结算页返回选曲",exit_xy)
                 if elapsed>14:
-                    return Action("stop","请从满格音浪大作战的选曲页启动，确认界面无遮挡")
+                    return Action("stop","请从活动选曲页启动，确认界面无遮挡")
                 return WAIT
             self.initial_exit=0
             self.stable=self.stable+1 if m==self.menu else 1

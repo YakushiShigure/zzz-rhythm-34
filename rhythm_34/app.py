@@ -105,7 +105,7 @@ class RhythmApp(ZApplication):
         log.warning("[满格音浪] 无法开始 · %s", reason)
         try:
             from one_dragon.base.operation.context_notify_event import ContextNotifyEvent
-            event = ContextNotifyEvent.warning("满格音浪 · 无法开始", reason)
+            event = ContextNotifyEvent.warning(f"{const.APP_NAME} · 无法开始", reason)
             self.ctx.dispatch_event(event.EVENT_ID, event)
         except Exception:
             log.debug("[满格音浪] 宿主未显示本地通知", exc_info=True)
