@@ -1,15 +1,17 @@
-# 满格音浪大作战（3.4）
+# 3.4版本满格音浪力求S+！
 
-**v1.0.0** · [yakushi918](https://github.com/yakushi918) · [版本下载](https://github.com/yakushi918/zzz-rhythm-34/releases)
+**v1.0.1** · [yakushi918](https://github.com/yakushi918) · [版本下载](https://github.com/yakushi918/zzz-rhythm-34/releases)
 
 适用于《绝区零》一条龙的第三方活动插件。支持五首曲目的简单和困难两种难度，共十关。从活动选曲页启动，插件根据游戏画面选曲、切换难度并完成点按和长按。
 
+![3.4版本满格音浪力求S+！](rhythm_34/cover.jpg)
+
 ## 下载和安装
 
-1. 在本仓库的 **Releases** 中打开 **v1.0.0**。展开 **Assets**，下载 **`rhythm_34.zip`**。
+1. 在本仓库的 **Releases** 中打开 **v1.0.1**。展开 **Assets**，下载 **`rhythm_34.zip`**。
 2. 在一条龙打开「插件 → 插件管理 → 导入 ZIP」，直接选择下载的压缩包。
 3. 核对插件 ID `rhythm_34` 和版本，点击「确认导入」。
-4. 在「应用运行」中找到「满格音浪大作战（3.4）」，点右侧齿轮选择模式。
+4. 在「应用运行」中找到「3.4版本满格音浪力求S+！」，点右侧齿轮选择模式。
 
 GitHub 自动生成的 `Source code (zip)` 和 `Source code (tar.gz)` 供查看源码。安装时请选上面指定的 ZIP 附件。
 

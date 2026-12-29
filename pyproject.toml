@@ -1,7 +1,7 @@
 [project]
 name = "zzz-rhythm-34"
-version = "1.0.0"
-description = "绝区零一条龙第三方插件「满格音浪大作战（3.4）」"
+version = "1.0.1"
+description = "绝区零一条龙第三方插件「3.4版本满格音浪力求S+！」"
 authors = [{name = "yakushi918"}]
 requires-python = ">=3.11"
 readme = "README.md"
